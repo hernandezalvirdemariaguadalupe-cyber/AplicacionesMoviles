@@ -1,6 +1,6 @@
 # Matriz de pruebas: Práctica 5
 
-Las mismas pruebas funcionales se ejecutan en ambas plataformas. Llena la columna **Resultado obtenido** y enlaza la captura correspondiente.
+Las mismas pruebas funcionales se ejecutan en ambas plataformas. Cada resultado obtenido enlaza su captura.
 
 ## Dispositivos
 
@@ -13,6 +13,15 @@ Las mismas pruebas funcionales se ejecutan en ambas plataformas. Llena la column
 > Las capturas con datos de la cuenta de Google tienen el nombre y el usuario tapados para no publicar información personal.
 
 > Las pruebas de iOS se hicieron en **simulador** (permitido por la práctica), por no contar con una Mac.
+
+### Limitación conocida: pruebas manuales en iOS
+
+No se tuvo acceso a una Mac, así que en iOS sólo hay resultados de la prueba automatizada en el simulador de GitHub Actions. Quedan **sin demostrar en iOS**:
+
+- **Inicio de sesión con Google (escenario 4).** La configuración está hecha (cliente OAuth "iOS" para `mx.ipn.escom.bibliotecaApp`, `GIDClientID` y esquema de URL invertido en `Info.plist`, y el backend acepta ese client ID), pero elegir una cuenta de Google en pantalla no se puede automatizar en CI. En Android sí se probó (escenario 4).
+- **Pruebas manuales** de reinicio de la app (7), modo avión real (8), CRUD completo con PUT/DELETE (1), errores de red y del servidor (3) y aislamiento por cuenta (12). La lógica es el mismo código Dart que se probó a mano en Android, y la prueba E2E de iOS sí cubre la cola sin conexión, la reconexión y el acceso denegado.
+
+Para cerrarla basta una sesión en una Mac: `flutter run` en un simulador de iPhone con `config/render.json` y repetir los escenarios 4, 7, 8 y 12.
 
 ## Escenarios
 

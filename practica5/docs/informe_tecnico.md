@@ -167,11 +167,47 @@ Sin datos se muestran clásicos populares. El resultado se guarda en SQLite y se
 
 ## 8. Resultados
 
-> Completar con los resultados reales de la [matriz de pruebas](matriz_pruebas.md) y las capturas de `docs/evidencias/` y de los artefactos de GitHub Actions.
+El detalle por escenario, con su captura, está en la [matriz de pruebas](matriz_pruebas.md).
 
-- **Pruebas automáticas del backend:** 10 casos `pytest` (CRUD de la P2, Google, logout, idempotencia, LWW, aislamiento por usuario, admin/403).
-- **Pruebas unitarias de la app:** 10 casos `flutter test` (recomendaciones, parseo y datos malformados, clasificación de errores HTTP, cola y sincronización).
-- **Prueba funcional E2E:** 9 escenarios, más el de administrador si se configuran las credenciales. Se ejecuta igual en Android (emulador API 24 en CI y emulador local) y en el simulador de iPhone (GitHub Actions, macOS).
+### 8.1 Pruebas automatizadas
+
+| Suite | Casos | Resultado |
+|---|---|---|
+| Backend (`pytest`): CRUD de la P2, Google, logout, idempotencia, LWW, aislamiento por usuario, admin/403 | 10 | 10/10 en local (SQLite) y en CI (Postgres real) |
+| App (`flutter test`): recomendaciones, parseo y datos malformados, errores HTTP, cola y sincronización | 10 | 10/10 |
+| `flutter analyze` | — | sin problemas |
+| E2E (`integration_test/app_test.dart`), un mismo flujo con 10 escenarios incluido el de administrador | 1 flujo | Aprobado en las tres plataformas de la tabla siguiente |
+
+Plataformas donde corrió la misma prueba E2E (run [45114468602](https://github.com/hernandezalvirdemariaguadalupe-cyber/AplicacionesMoviles/actions/runs/45114468602) de GitHub Actions y ejecución local):
+
+| Plataforma | Dispositivo | Backend | Evidencia |
+|---|---|---|---|
+| iOS 26.5 | Simulador iPhone 17 Pro (CI, macOS) | Render (HTTPS) | `evidencias/ios`: 12 capturas y video |
+| Android 7.0 (API 24) | Emulador (CI) | Render (HTTPS) | `evidencias/android_api24`: 12 capturas |
+| Android 17 (API 37) | Emulador `Medium_Phone_API_37.0` | local y Render | `evidencias/android`, `evidencias/android_render` |
+
+### 8.2 Pruebas manuales (Android 17, 29/11/2026)
+
+- **Google:** inicio de sesión contra Render con el perfil "Acceso: Google"; la sesión se restaura tras forzar el cierre y "Cerrar sesión" regresa al login.
+- **CRUD de la P2:** crear, completar y eliminar una tarea; el backend registró `POST 201`, `PUT 200` y `DELETE 200`.
+- **Errores:** con modo avión, "Sin conexión" y botón Reintentar; con el backend apagado, reintentos con espera creciente ("Reintento 2/5") y recuperación automática. La app nunca se cerró.
+- **Sin conexión y sincronización:** con modo avión real se agregaron 2 favoritos y se quitó 1 ("3 cambios en cola"); la cola sobrevivió a un reinicio de la app sin red. Al reconectar: *enviadas 3 · aplicadas 3 · duplicadas 0*. Consultado directamente, el servidor quedó con exactamente 2 favoritos y 1 búsqueda.
+- **Reinicio:** favoritos, historial y recomendaciones persisten.
+- **Aislamiento por cuenta:** la cuenta B no ve datos de la A; el backend responde 403 a B en `/admin/users/<id>/favorites` y `/history`, y 401 sin token.
+- **Recomendaciones:** con 2 favoritos de Frank Herbert se generaron más de 3 sugerencias del mismo autor y temas, con su puntaje y la tarjeta del criterio.
+
+### 8.3 Defectos encontrados
+
+| Issue | Defecto | Estado |
+|---|---|---|
+| [#1](https://github.com/hernandezalvirdemariaguadalupe-cyber/AplicacionesMoviles/issues/1) | Android 7.0 no confiaba en el certificado HTTPS de Open Library (raíz ISRG Root X1 ausente) | Corregido en `6d9e1b7` |
+| [#2](https://github.com/hernandezalvirdemariaguadalupe-cyber/AplicacionesMoviles/issues/2) | La columna `query` del historial ocultaba `Model.query` | Corregido en `c45ab09` |
+| [#3](https://github.com/hernandezalvirdemariaguadalupe-cyber/AplicacionesMoviles/issues/3) | Deploy en Render sin el driver `psycopg` | Corregido en `a3df5e8` |
+| [#4](https://github.com/hernandezalvirdemariaguadalupe-cyber/AplicacionesMoviles/issues/4) | En la E2E de iPhone un aviso tapaba "Cerrar sesión" | Corregido en `6d9e1b7` |
+
+### 8.4 Limitaciones
+
+Sin una Mac no se pudieron hacer pruebas manuales en iOS. En particular, el **inicio de sesión con Google en iOS** está configurado (cliente OAuth de iOS, `GIDClientID` y esquema de URL en `Info.plist`, client ID aceptado por el backend) pero sólo se demostró en Android, porque elegir una cuenta de Google en pantalla no se puede automatizar en CI. El resto de escenarios en iOS proviene de la prueba E2E en el simulador.
 
 ## 9. Conclusiones
 

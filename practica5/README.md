@@ -121,6 +121,8 @@ flutter build apk --release --dart-define-from-file=config/dev.json
   2. Arranca un **simulador de iPhone**.
   3. Ejecuta la **misma prueba E2E** que en Android.
   4. Publica capturas, video y la versión del simulador como artefactos (*evidencias-ios*).
+
+  **Limitación:** sin Mac no se pudo probar a mano en iOS, en particular el inicio de sesión con Google (está configurado, pero elegir la cuenta no se puede automatizar en CI). Detalle en la [matriz de pruebas](docs/matriz_pruebas.md#limitación-conocida-pruebas-manuales-en-ios).
 - **Con Mac:**
   ```bash
   cp ios/Flutter/GoogleOAuth.xcconfig.example ios/Flutter/GoogleOAuth.xcconfig
@@ -204,7 +206,13 @@ Regla reproducible, sin IA. Está en [`recommendation_engine.dart`](app/lib/serv
 
 - [Informe técnico](docs/informe_tecnico.md)
 - [Matriz de pruebas](docs/matriz_pruebas.md)
-- Evidencias: artefactos `evidencias-android` y `evidencias-ios` de GitHub Actions, más las capturas manuales en `docs/evidencias/`.
+- Evidencias en [`docs/evidencias/`](docs/evidencias):
+  - `ios/`: simulador iPhone 17 Pro, iOS 26.5 (CI): 12 capturas y video.
+  - `android_api24/`: emulador Android 7.0 (CI): 12 capturas.
+  - `android/` y `android_render/`: emulador Android 17, prueba E2E contra el backend local y contra Render.
+  - `android_google/`: inicio de sesión con Google, restauración y cierre de sesión (datos personales tapados).
+  - `android_manual/`: pruebas manuales (CRUD, errores, modo avión real, reconexión, reinicio y aislamiento por cuenta).
+- Defectos registrados: issues [#1](https://github.com/hernandezalvirdemariaguadalupe-cyber/AplicacionesMoviles/issues/1) a [#4](https://github.com/hernandezalvirdemariaguadalupe-cyber/AplicacionesMoviles/issues/4).
 
 ### Integrantes y contribuciones
 | Integrante | Contribución |
@@ -282,5 +290,7 @@ Users with no data get *classic literature* starter picks.
 ### Docs
 - [Technical report (ES)](docs/informe_tecnico.md)
 - [Test matrix (ES)](docs/matriz_pruebas.md)
+- Evidence: [`docs/evidencias/`](docs/evidencias) (iOS simulator and Android 7.0 from CI, plus manual Android tests). Defects: issues #1–#4.
+- **Known limitation:** no Mac was available, so iOS was tested only through the automated E2E run on the CI simulator. Google Sign-In is configured for iOS but was demonstrated only on Android.
 
 **AI tools:** Claude (Anthropic) via Claude Code was used as a coding and documentation assistant. All output was reviewed and validated by the author.
