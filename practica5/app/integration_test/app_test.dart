@@ -178,6 +178,16 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('admin_panel_tile')));
       await waitFor(tester, find.byKey(const Key('admin_users_list')));
+      // La lista está ordenada por ID y el usuario recién creado queda al final; en el backend
+      // compartido de Render hay usuarios de ejecuciones anteriores, así que hay que desplazarse.
+      await tester.scrollUntilVisible(
+        find.textContaining(user),
+        300,
+        scrollable: find.descendant(
+          of: find.byKey(const Key('admin_users_list')),
+          matching: find.byType(Scrollable),
+        ),
+      );
       await tester.tap(find.textContaining(user).first);
       await waitFor(tester, find.text('tolkien hobbit'));
       await capture(tester, 'admin_historial_usuario');
