@@ -211,12 +211,17 @@ Sin una Mac no se pudieron hacer pruebas manuales en iOS. En particular, el **in
 
 ## 9. Conclusiones
 
-> Redactar con la experiencia propia. Puntos sugeridos:
+Esta práctica me permitió transformar el cliente Android desarrollado en la Práctica 2 en una aplicación multiplataforma utilizando Flutter, logrando que funcionara tanto en Android como en iOS. Para ello, se reutilizó el backend desarrollado en Flask y se agregaron nuevas funcionalidades, como la búsqueda de libros mediante Open Library, el manejo de favoritos, el historial, las recomendaciones, el inicio de sesión con Google y la incorporación de un rol de administrador.
 
-- Escribir primero en local y encolar con identificadores únicos hace que la app responda igual con o sin red, y que los reintentos sean seguros.
-- La autorización debe vivir en el servidor: ocultar el botón de administrador no basta (se demostró con el 403).
-- Flutter permitió compartir el 100 % de la lógica y la UI. Lo específico de cada plataforma se redujo a configuración (OAuth, permisos, almacenamiento seguro).
-- No contar con macOS se resolvió con CI en la nube, a cambio de no poder probar a mano en un iPhone físico.
+Uno de los aprendizajes más importantes fue implementar el funcionamiento de la aplicación sin conexión a Internet. Aprendí que es posible guardar primero los cambios en una base de datos local y posteriormente sincronizarlos con el servidor cuando se recupera la conexión. Para evitar problemas, se utilizó un identificador único por operación, lo que permitió realizar reintentos sin generar registros duplicados. Esto se comprobó mediante pruebas en modo avión, donde los tres cambios realizados sin conexión se sincronizaron correctamente al recuperar Internet, sin perder información ni duplicarla.
+
+Otro aspecto importante fue comprender que la seguridad de una aplicación no debe depender únicamente de lo que se muestra en la interfaz. Aunque se oculte el acceso al administrador, es necesario que el servidor compruebe los permisos de cada usuario antes de permitir una operación. También se implementó la validación del token de Google desde el backend para garantizar que el inicio de sesión fuera seguro.
+
+El uso de Flutter facilitó el desarrollo, ya que permitió compartir gran parte del código, la lógica y el diseño entre ambas plataformas. Sin embargo, fue necesario realizar algunas configuraciones específicas para Android y iOS, principalmente en los clientes OAuth de Google, los permisos de red y el almacenamiento seguro de información. Durante las pruebas también se presentó un problema en Android 7.0, donde la búsqueda en Open Library no funcionaba debido a que el sistema no reconocía el certificado HTTPS, por lo que fue necesario agregarlo a la aplicación.
+
+Finalmente, una de las principales dificultades fue no contar con una computadora Mac para realizar las pruebas directamente en iOS. Para solucionarlo, utilicé GitHub Actions, que permitió compilar y probar la aplicación en un simulador de iPhone. A pesar de esto, quedaron pendientes algunas pruebas manuales en iOS, especialmente las relacionadas con el inicio de sesión de Google, que únicamente pude comprobar en Android. Como trabajo futuro, sería conveniente realizar estas pruebas en una Mac y completar la configuración de Google para que la aplicación pueda utilizarse fuera del modo de prueba.
+
+En general, esta práctica me ayudó a reforzar mis conocimientos sobre el desarrollo de aplicaciones móviles, la integración entre frontend y backend, la sincronización de datos y la seguridad. También me permitió conocer las ventajas de utilizar Flutter para desarrollar aplicaciones multiplataforma y los retos que pueden presentarse al trabajar con diferentes sistemas operativos.
 
 ## 10. Referencias (APA 7)
 

@@ -42,7 +42,7 @@ En la columna Auto, **E2E** quiere decir que lo cubre la prueba automatizada `in
 | 11 | Acceso denegado | Con una cuenta normal → *Perfil* → *Probar acceso a /admin/users* | "Acceso denegado (HTTP 403)" | E2E | ✅ "Acceso denegado (HTTP 403)" · [Android 7.0](evidencias/android_api24/10_admin_denegado.png) / [API 37](evidencias/android/10_admin_denegado.png) | ✅ "Acceso denegado (HTTP 403)" · [captura](evidencias/ios/10_admin_denegado.png) |
 | 12 | Aislamiento por cuenta | Cuenta A marca favoritos → cerrar sesión → entrar con la cuenta B | B no ve los favoritos ni el historial de A | Manual | ✅ La cuenta B no ve favoritos, historial ni recomendaciones de A ([favoritos](evidencias/android_manual/15_aislamiento_cuenta_b_favoritos.png) [perfil](evidencias/android_manual/16_aislamiento_cuenta_b_perfil.png)); en el backend B recibe 403 en `/admin/users/2/favorites` y `/history`, y sin token 401 | |
 
-## Demostración de conectividad en tiempo real (para el video)
+## Demostración de conectividad en tiempo real (para la exposición)
 
 1. Abre la app con sesión iniciada y pon a la vista la barra superior (ícono de nube).
 2. Activa el **modo avión**. La barra cambia a "Sin conexión · 0 cambios en cola".
