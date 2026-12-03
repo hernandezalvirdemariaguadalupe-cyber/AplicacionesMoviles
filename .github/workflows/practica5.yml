@@ -13,8 +13,10 @@
 name: practica5
 
 on:
+  # En la rama practica5 basta con el evento pull_request: con ambos se lanzaban dos E2E
+  # simultáneos por commit (emulador + simulador ×2) y se quedaban colgados hasta el límite de 60 min.
   push:
-    branches: [main, practica5]
+    branches: [main]
     paths: ['practica5/**', '.github/workflows/practica5.yml']
   pull_request:
     paths: ['practica5/**', '.github/workflows/practica5.yml']
@@ -100,6 +102,7 @@ jobs:
             '{API_BASE_URL:$api, GOOGLE_SERVER_CLIENT_ID:$web, GOOGLE_IOS_CLIENT_ID:$ios, ADMIN_USERNAME:$au, ADMIN_PASSWORD:$ap}' > config/ci.json
           flutter pub get
       - name: Prueba E2E en emulador Android 7.0 (API 24)
+        timeout-minutes: 30
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 24
@@ -169,6 +172,7 @@ jobs:
           xcrun simctl getenv "$UDID" SIMULATOR_RUNTIME_VERSION >> integration_test/device-ios.txt || true
           cat integration_test/device-ios.txt
       - name: Prueba E2E en simulador iOS (con video)
+        timeout-minutes: 30
         if: ${{ vars.API_BASE_URL != '' }}
         run: |
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force integration_test/ios-e2e.mp4 &
