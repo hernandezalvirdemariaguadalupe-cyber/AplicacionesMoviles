@@ -139,11 +139,13 @@ void main() {
     await tester.pumpAndSettle();
     await capture(tester, 'offline_favoritos_en_cola');
     state.debugSetOnline(true);
-    final end = DateTime.now().add(const Duration(seconds: 30));
+    // El backend de Render (plan gratuito) puede tardar en responder y la app reintenta con
+    // espera exponencial (2, 4, 8, 16, 32 s), así que se da margen suficiente para esos reintentos.
+    final end = DateTime.now().add(const Duration(seconds: 120));
     while (state.pendingOps > 0 && DateTime.now().isBefore(end)) {
       await tester.pump(const Duration(milliseconds: 300));
     }
-    expect(state.pendingOps, 0);
+    expect(state.pendingOps, 0, reason: 'Sincronización pendiente: ${state.syncMessage}');
     await tester.pumpAndSettle();
     await capture(tester, 'reconexion_sincronizado');
 
@@ -180,15 +182,20 @@ void main() {
       await waitFor(tester, find.byKey(const Key('admin_users_list')));
       // La lista está ordenada por ID y el usuario recién creado queda al final; en el backend
       // compartido de Render hay usuarios de ejecuciones anteriores, así que hay que desplazarse.
+      // El nombre aparece en el título y en el subtítulo de la fila; se busca solo el subtítulo
+      // ("<usuario> · <rol> · ...") para que el buscador encuentre un único elemento.
+      final userRow = find.textContaining('$user · ');
       await tester.scrollUntilVisible(
-        find.textContaining(user),
+        userRow,
         300,
+        maxScrolls: 300,
         scrollable: find.descendant(
           of: find.byKey(const Key('admin_users_list')),
           matching: find.byType(Scrollable),
-        ),
+        ).first,
       );
-      await tester.tap(find.textContaining(user).first);
+      await tester.pumpAndSettle();
+      await tester.tap(userRow);
       await waitFor(tester, find.text('tolkien hobbit'));
       await capture(tester, 'admin_historial_usuario');
     } else {
