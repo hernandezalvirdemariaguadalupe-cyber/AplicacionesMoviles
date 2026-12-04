@@ -4,7 +4,7 @@
 ### ESCUELA SUPERIOR DE CÓMPUTO
 
 ## **Desarrollo de Aplicaciones Móviles Nativas**
-### **EDU Tycoon: rediseño visual al estilo *tycoon***
+### **EDU Tycoon: ambientación del campus, obras y ciclo de día y noche**
 
 **Profesor:** M. en C. Gabriel Hurtado Avilés  
 **Grupo:** 7CV4 &nbsp;|&nbsp; **Ciclo Escolar:** 2027-1
@@ -19,84 +19,110 @@
 
 [EDU Tycoon](https://github.com/gabrielhuav/EDU_Tycoon) es un juego de gestión
 hecho con libGDX y Kotlin en el que administras un campus del Politécnico.
-Mi contribución le da un estilo visual de *tycoon* móvil, sin tocar la lógica
-del juego: un HUD con barras de recursos, un campus con vegetación y andadores,
-y ventanas y botones nuevos en verde y naranja, con la letra Fredoka One.
+Mi contribución le da al campus el aspecto de un juego *tycoon* móvil, sin tocar
+la economía del juego: vegetación y andadores, lotes en venta, edificios que se
+construyen con andamios, luz según la hora del día y un nuevo cuadro de diálogo
+para el Ing. Cárdenas.
 
 El cambio se propone en el PR
 [gabrielhuav/EDU_Tycoon#12](https://github.com/gabrielhuav/EDU_Tycoon/pull/12).
+
+### Coordinación con otros PRs
+
+Antes de proponerlo revisé los PRs abiertos del proyecto para no repetir trabajo:
+
+| PR | Qué hace | Relación con este PR |
+| :--- | :--- | :--- |
+| #7 | Integración del equipo: HUD y ventanas nuevos, peatones, autos, interiores | El HUD y las ventanas ya los rediseña el #7, así que este PR **no los toca** |
+| #10 | Dificultad e inteligencia del rival | Sin relación; se fusiona sin conflictos |
+| #11 | Decoraciones del IPN que se compran y bienestar estudiantil | Los árboles evitan sus lotes de decoración y los nombres no se confunden |
+
+Este PR solo agrega lo que ningún otro tiene.
 
 ## 2. Qué cambió
 
 | Área | Antes | Ahora |
 | :--- | :--- | :--- |
-| **HUD** | Texto plano sobre una franja oscura | Píldoras con ícono para dinero, reputación y alumnos; reloj del ciclo con barra; botones de menú, velocidad, centrar y zoom |
-| **Campus** | Césped liso, calles de una celda, fondo negro fuera del mapa | Andadores anchos, árboles, arbustos, faroles y bancas; lotes en venta con letrero; césped también fuera del mapa |
-| **Ventanas** | Estilo por defecto de VisUI (gris oscuro) | Panel azul noche con encabezado verde y tarjetas con íconos |
-| **Botones** | Rectángulos planos | Botones redondeados con relieve: verde (acción principal) y naranja (secundaria o salir) |
-| **Letra** | Fuente bitmap de VisUI y fuente pixelada | Fredoka One (licencia OFL) en todo el juego |
+| **Campus** | Césped liso y calles de una celda | Andadores anchos, árboles, pinos, cerezos, flores, arbustos, faroles y bancas |
+| **Lotes en venta** | Solo un texto flotante | Lote de tierra con banqueta, letrero y etiqueta en píldora |
+| **Comprar o mejorar** | El edificio aparece de golpe | Andamios, el edificio crece de abajo hacia arriba y una barra muestra los segundos restantes |
+| **Hora del día** | No existía | Amanecer, día, atardecer y noche (un día cada 4 ciclos escolares); de noche se encienden los faroles |
+| **Diálogo** | Caja blanca con borde guinda | Caja azul con placa verde para el nombre, letra Fredoka One y aviso "Toca para continuar" |
+| **Fuera del mapa** | Vacío negro | Césped (con la luz de la hora) |
 
-## 3. Capturas: antes y ahora
+## 3. Capturas: antes y después
 
-Todas las capturas se tomaron en el mismo emulador (Android, 2400×1080), con la
-misma partida guardada y los mismos toques en cada versión.
+Todas las capturas se tomaron en el mismo emulador (Android, 2400×1080) y con
+el mismo recorrido en cada versión: partida nueva, tutorial, compra de un
+edificio y vista del campus. Para poder comprar, ambas versiones de captura
+empezaron con $50M; ese cambio no forma parte del PR.
 
-### Pantalla de inicio
+### Diálogo del Ing. Cárdenas
 
-| Antes | Ahora |
+| Antes | Después |
 | :---: | :---: |
-| ![Inicio antes](capturas/antes_1_inicio.jpg) | ![Inicio ahora](capturas/ahora_1_inicio.jpg) |
+| ![Diálogo antes](capturas/antes_1_dialogo.jpg) | ![Diálogo después](capturas/despues_1_dialogo.jpg) |
 
-### Selección de partida
+### Tutorial sobre el campus
 
-| Antes | Ahora |
+| Antes | Después |
 | :---: | :---: |
-| ![Selección antes](capturas/antes_2_seleccion.jpg) | ![Selección ahora](capturas/ahora_2_seleccion.jpg) |
+| ![Tutorial antes](capturas/antes_2_tutorial.jpg) | ![Tutorial después](capturas/despues_2_tutorial.jpg) |
 
-### Partidas guardadas
+### Vista inicial del mapa
 
-| Antes | Ahora |
+| Antes | Después |
 | :---: | :---: |
-| ![Partidas antes](capturas/antes_3_partidas.jpg) | ![Partidas ahora](capturas/ahora_3_partidas.jpg) |
+| ![Vista inicial antes](capturas/antes_3_vista_inicial.jpg) | ![Vista inicial después](capturas/despues_3_vista_inicial.jpg) |
 
-### Ficha de un edificio (Gestión del Plantel)
+### Al comprar un edificio
 
-| Antes | Ahora |
+| Antes | Después |
 | :---: | :---: |
-| ![Ficha antes](capturas/antes_4_ficha.jpg) | ![Ficha ahora](capturas/ahora_4_ficha.jpg) |
+| ![Compra antes](capturas/antes_4_compra.jpg) | ![Compra después](capturas/despues_4_compra.jpg) |
 
-### Campus
+### Edificio terminado
 
-| Antes | Ahora |
+| Antes | Después |
 | :---: | :---: |
-| ![Campus antes](capturas/antes_5_campus.jpg) | ![Campus ahora](capturas/ahora_5_campus.jpg) |
+| ![Edificio antes](capturas/antes_5_compra_fin.jpg) | ![Edificio después](capturas/despues_5_compra_fin.jpg) |
 
-### Menú de pausa
+### Campus al atardecer
 
-| Antes | Ahora |
+| Antes | Después |
 | :---: | :---: |
-| ![Menú antes](capturas/antes_6_menu.jpg) | ![Menú ahora](capturas/ahora_6_menu.jpg) |
+| ![Campus antes](capturas/antes_6_campus.jpg) | ![Campus después](capturas/despues_6_campus.jpg) |
 
 ## 4. Implementación
 
-- **`EstiloUI.kt`**: genera los botones (verde, naranja y gris desactivado) y las
-  ventanas como 9-patches con `Pixmap`, y cambia los estilos del skin de VisUI
-  al iniciar, así todas las ventanas los heredan. También crea la fuente
-  Fredoka One al tamaño real de la pantalla para que se vea nítida.
-- **`EstiloVisual.kt`**: paleta y paneles del HUD.
-- **`DecoracionCampus.kt`**: coloca árboles, arbustos, faroles, bancas y
-  andadores de forma determinista, lejos de las calles y fuera de los terrenos
-  de los edificios. Se dibujan de atrás hacia adelante junto con los edificios.
-- **`GameScreen.kt`**: HUD nuevo y dibujo del mundo por capas (andadores, lotes,
-  árboles y edificios, etiquetas y burbujas de ingresos).
-- **`BuildingInfoWindow.kt`**: ficha del plantel con tarjetas e íconos.
-- Los íconos y la decoración son PNG dibujados por código, sin arte de
-  terceros; se regeneran con `README_for_IAs/tools/generar_estilo_visual.py`.
+Casi todo el código está en archivos nuevos, para no chocar con otros PRs:
+
+- **`AmbientacionCampus.kt`**: coloca árboles, flores, faroles, bancas y
+  andadores de forma determinista (el mismo campus en cada partida), lejos de
+  las calles y fuera de cualquier lote del mapa. Las piezas se guardan por
+  zonas para revisar solo las cercanas a la cámara.
+- **`ConstruccionAnimada.kt`**: lleva el tiempo de cada obra; avanza con la
+  velocidad del juego (se detiene en pausa y va al doble en 2x).
+- **`CicloDiaNoche.kt`**: calcula la luz a partir de los ciclos jugados, así
+  que no hay que guardar nada nuevo en la partida.
+- **`DialogoActor.kt`**: nuevo aspecto del cuadro de diálogo; la lógica de
+  avanzar, retroceder y capturar el nombre no cambia.
+- **`EstiloUI.kt` y `EstiloVisual.kt`**: la fuente Fredoka One (licencia OFL)
+  y los paneles redondeados. La fuente solo se usa en estos componentes; el
+  resto del juego conserva su letra.
+- **`GameScreen.kt`**: dibuja el mapa por capas (andadores, lotes, árboles y
+  edificios de atrás hacia adelante, luz de faroles, barras de obra); el HUD
+  es el original.
+- Los árboles, el andamio y los íconos son PNG dibujados por código, sin arte
+  de terceros; se regeneran con `README_for_IAs/tools/generar_estilo_visual.py`.
 
 ## 5. Pruebas
 
-- `./gradlew :core:test`: pruebas unitarias del juego, sin fallos.
+- `./gradlew :core:test`: pruebas unitarias del juego, sin fallos, incluidas
+  5 nuevas para las obras y el ciclo de día y noche (`EstiloVisualNuevoTest`).
 - `./gradlew :android:assembleDebug`: el APK compila.
 - Prueba manual en el emulador: partida nueva y tutorial, compra de un
-  edificio, fichas de los lotes, menú de pausa, interruptores de audio y
-  rival, velocidad (1x, 2x, pausa), centrar y zoom.
+  edificio con su obra, paso del día a la noche con los faroles y carga de
+  una partida guardada.
+- Fusión de prueba contra los PRs #7, #10 y #11: este PR no agrega conflictos
+  con el #7, ninguno con el #10 y uno solo con el #11 (en el dibujo del mapa).
