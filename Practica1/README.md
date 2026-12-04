@@ -142,3 +142,32 @@ instalación, la mayoría de los problemas no vinieron de las herramientas en s�
 versiones (SDK, NDK) entre lo que el asistente de Android Studio configura por defecto y lo que las
 dependencias más recientes exigen — algo que probablemente se irá repitiendo conforme salgan nuevas
 versiones de Android y del Android Gradle Plugin.
+
+## Publicación en Google Play (Entrega 2) — `hola_mundo_compose`
+
+| Dato | Valor |
+|---|---|
+| Nombre en la tienda | Hola Mundo ESCOM |
+| applicationId | `mx.ipn.escom.ghernandez.holamundo` |
+| Canal | Prueba cerrada |
+| v1 | versionName `1.0.0`, versionCode `1` |
+| Política de privacidad | [hola_mundo_compose/PRIVACY.md](hola_mundo_compose/PRIVACY.md) |
+
+### Firma de release (una sola vez)
+La llave de subida **nunca** se guarda en el repositorio. Créala fuera del repo con el `keytool`
+del JDK de Android Studio:
+
+```powershell
+& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore "$HOME\keys\holamundo-upload.jks" -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
+
+Copia `hola_mundo_compose/keystore.properties.example` a `hola_mundo_compose/keystore.properties`
+(ignorado por git) y llena la ruta y contraseñas. Respalda el `.jks` y sus contraseñas: sin ellos no
+se pueden publicar actualizaciones.
+
+### Generar el AAB
+```powershell
+cd Practica1\hola_mundo_compose; .\gradlew bundleRelease
+```
+Resultado: `app/build/outputs/bundle/release/app-release.aab`. Para cada actualización, sube
+`versionCode` y `versionName` en `app/build.gradle.kts`.
