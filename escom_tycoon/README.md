@@ -22,7 +22,7 @@
 | 1 | **Hernández Alvirde María Guadalupe** | 2022630105 | Base del proyecto, P1, estado CARGA |
 | 2 | _(pendiente)_ | | P2 Mi puesto, LISTA VACÍA, menú de pausa y ERROR |
 | 3 | _(pendiente)_ | | P3 Comprar insumos, DATO INVÁLIDO, P4 Precios |
-| 4 | _(pendiente)_ | | P5 Día en curso, P6 Resumen del día |
+| 4 | Brandon Velazquez Beltran | 2023630925 | P5 Día en curso, P6 Resumen del día |
 
 </div>
 
@@ -107,8 +107,8 @@ flujo, así que la app siempre se puede correr de principio a fin.
 | P2. Mi puesto + LISTA VACÍA + Pausa / ERROR | `pantallas/p2_mi_puesto.dart` | Integrante 2 | ⏳ |
 | P3. Comprar insumos + DATO INVÁLIDO | `pantallas/p3_comprar_insumos.dart` | Integrante 3 | ⏳ |
 | P4. Precios | `pantallas/p4_precios.dart` | Integrante 3 | ⏳ |
-| P5. Día en curso | `pantallas/p5_dia_en_curso.dart` | Integrante 4 | ⏳ |
-| P6. Resumen del día | `pantallas/p6_resumen_dia.dart` | Integrante 4 | ⏳ |
+| P5. Día en curso | `pantallas/p5_dia_en_curso.dart` | Integrante 4 | ✅ |
+| P6. Resumen del día | `pantallas/p6_resumen_dia.dart` | Integrante 4 | ✅ |
 
 Maquetas: [pantallas](docs/maquetas/pantallas.webp) y [estados](docs/maquetas/estados.png).
 
